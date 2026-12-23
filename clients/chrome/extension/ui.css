@@ -6,3 +6,9 @@
 #generate,output{display:block;margin:8px 0;overflow-wrap:anywhere}
 #read{background:#edf3ff;color:#1947b6}
 #msg:not(:empty){position:sticky;bottom:6px;background:#fff5de;padding:9px;border-radius:10px}
+#live label{display:block;padding:4px 0}
+#live details{border-top:1px solid #ffffff38;margin-top:10px;padding-top:10px}
+#live summary{cursor:pointer;font-size:13px}
+#site{font:inherit;width:100%;border:none;border-radius:8px;padding:8px;margin:10px 0}
+#heard{overflow-wrap:anywhere}
+#msg:not(:empty){z-index:2}

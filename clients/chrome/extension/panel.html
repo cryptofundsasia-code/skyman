@@ -6,11 +6,16 @@
 <input id="code" type="password" placeholder="Mã ghép nối" autocomplete="off" aria-label="Mã ghép nối"><button id="connect" class="blue">Kết nối</button><button id="forget">Quên mã</button></section>
 <div id="state">Chế độ trực tiếp · Không cần API</div>
 <h1>Bạn muốn làm gì<br>trên trang này?</h1>
-<section id="live"><div class="row"><button id="mic">● Bật mic</button><button id="halt">■ Dừng</button><button id="permit">Quyền mic</button></div><p id="heard" aria-live="polite">Nhận tiếng Việt qua Chrome. Âm thanh có thể được gửi đến dịch vụ nhận dạng.</p><label><input type="checkbox" id="auto"> Tự chạy lệnh cuộn và tìm chữ khi nói</label></section>
+<section id="live"><div class="row"><button id="mic">● Bật mic</button><button id="halt">■ Dừng</button><button id="permit">Quyền mic</button></div><p id="heard" aria-live="polite">Nhận tiếng Việt qua Chrome. Âm thanh có thể được gửi đến dịch vụ nhận dạng.</p><label><input type="checkbox" id="auto"> Tự động mở trang, cuộn và tìm khi nói</label>
+<label><input type="checkbox" id="continuous"> Nghe liên tục trong phiên này</label>
+<details><summary>Quyền tự động hóa theo trang</summary>
+<p>Chỉ mở trang thì không cần cấp quyền. Để cuộn hoặc tìm tiếp sau khi mở, hãy chọn trang và cấp quyền trước.</p>
+<select id="site" aria-label="Trang được phép"></select>
+<div class="row"><button id="grant">Cấp quyền trang</button><button id="revoke">Thu hồi</button></div></details></section>
 <div class="row"><button id="summary">Tóm tắt</button><button id="translate">Dịch đoạn chọn</button><button id="find">Chỉ vị trí</button></div>
 <section class="compose">
-<textarea id="task" rows="4" maxlength="1800" placeholder="Thử “cuộn xuống rồi tìm chữ bản đồ”…" aria-label="Yêu cầu"></textarea>
-<button id="run" class="blue">Chạy lệnh trực tiếp</button><p>“Về đầu trang”, “cuộn lên”, “xuống cuối trang”, “tìm chữ Hà Nội”. Nối tối đa 5 lệnh bằng “rồi”. Lệnh “nhấp Liên hệ” hoặc “điền vào ô tìm kiếm Địa lý” cần xác nhận.</p>
+<textarea id="task" rows="4" maxlength="1800" placeholder="Thử “Mở trình duyệt VnExpress”…" aria-label="Yêu cầu"></textarea>
+<button id="run" class="blue">Chạy lệnh trực tiếp</button><p>“Mở VnExpress rồi cuộn xuống”, “về đầu trang”, “cuộn lên”, “xuống cuối trang”, “tìm chữ Hà Nội”. Nối tối đa 5 lệnh bằng “rồi”. Lệnh “nhấp Liên hệ” hoặc “điền vào ô tìm kiếm Địa lý” cần xác nhận.</p>
 <label><input type="checkbox" id="enable"> Cho phép đề xuất thao tác</label>
 <button class="blue" id="read">Xem trước để hỏi AI</button></section>
 <p id="msg" role="status"></p>
@@ -22,4 +27,4 @@
 <div id="proposal" hidden><pre id="desc"></pre><p>Trang có thể phản ứng ngay. Chỉ xác nhận khi bạn tin tưởng trang và hiểu tác động.</p><button class="blue" id="apply">Xác nhận một bước</button><button id="cancel">Bỏ qua</button></div></section>
 <footer><button id="demo">Thử máy chủ cục bộ ↗</button><button id="clear">Xóa phiên</button></footer>
 <small>Tiện ích độc lập · Không liên kết với OpenAI</small>
-</main><script src="page.js"></script><script src="panel.js"></script><script src="voice.js"></script></html>
+</main><script src="page.js"></script><script src="panel.js"></script><script src="runtime.js"></script><script src="voice.js"></script></html>

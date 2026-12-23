@@ -92,7 +92,7 @@ $('apply').onclick=async()=>{
  await inject(s.target,'act',a);message('Đã thực hiện một bước. Kiểm tra kết quả trên trang.');
  }catch{message('Đã chặn thao tác. Có thể trang đã đổi, ô đã có chữ hoặc nút nằm trong biểu mẫu.')}
 };
-chrome.tabs.onActivated.addListener(reset);
+
 chrome.storage.session.get(['code','endpoint']).then(({code,endpoint})=>{
  if(code&&endpoint){$('host').value=endpoint===base?'':endpoint;pair(code)}
 });

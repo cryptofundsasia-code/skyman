@@ -1,8 +1,8 @@
-## SkyMan · Điều khiển Chrome bằng tiếng Việt
+## SkyMan 1.2 · Điều khiển Chrome bằng tiếng Việt
 
 **[Tải SkyMan cho Chrome](https://github.com/cryptofundsasia-code/skyman/raw/refs/heads/main/clients/chrome/SkyMan-Chrome.zip)** · [Hướng dẫn cài đặt, micro và OpenAI API](clients/chrome/README.md)
 
-Giải nén → mở `chrome://extensions` → bật chế độ nhà phát triển → tải thư mục `extension`. Bấm biểu tượng SkyMan trên trang web, cấp quyền micro và thử “cuộn xuống rồi tìm chữ bản đồ”. Lệnh trực tiếp chạy không cần khóa API. Phần hỏi đáp dùng máy chủ OpenAI API riêng của bạn qua Worker hoặc Node.js.
+Giải nén → mở `chrome://extensions` → bật chế độ nhà phát triển → tải thư mục `extension`. Bấm biểu tượng SkyMan trên trang web, cấp quyền micro, bật Tự động và thử “Mở trình duyệt VnExpress”. Lệnh trực tiếp chạy không cần khóa API. Phần hỏi đáp dùng máy chủ OpenAI API riêng của bạn qua Worker hoặc Node.js.
 
 SkyMan is an independent Chrome client. The original Freefall desktop documentation follows below.
 

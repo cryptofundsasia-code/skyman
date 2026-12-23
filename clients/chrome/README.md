@@ -1,4 +1,4 @@
-# SkyMan 1.1 cho Chrome
+# SkyMan 1.2 cho Chrome
 
 Bảng điều khiển tiếng Việt chạy trên Chrome máy tính. Dùng nhận dạng tiếng nói của Chrome và lệnh DOM cho thao tác nhanh. Có thể kết nối OpenAI Responses API để hỏi về trang. Đây là tiện ích độc lập trong kho Freefall, không cần cài Freefall hay ChatGPT Desktop.
 
@@ -7,11 +7,21 @@ Bảng điều khiển tiếng Việt chạy trên Chrome máy tính. Dùng nh�
 1. [Tải SkyMan-Chrome.zip](https://github.com/cryptofundsasia-code/skyman/raw/refs/heads/main/clients/chrome/SkyMan-Chrome.zip). Giải nén toàn bộ vào thư mục cố định.
 2. Chrome 116 trở lên → chrome://extensions → bật Chế độ dành cho nhà phát triển → Tải tiện ích đã giải nén (Load unpacked) → chọn **extension**, nơi chứa manifest.json. Ghim SkyMan qua biểu tượng mảnh ghép.
 3. Mở một trang web dài, bấm biểu tượng SkyMan ngay trên tab đó để cấp quyền truy cập. Nhập “cuộn xuống rồi về đầu trang” và chọn **Chạy lệnh trực tiếp**. Không cần tài khoản hay máy chủ cho phần này.
-4. Chọn **Quyền mic** → Cấp quyền micro → cho phép trong Chrome. Đóng tab cấp quyền, quay về trang đích và mở SkyMan. Chọn **Bật mic**. Bật **Tự chạy** nếu muốn cuộn và tìm ngay khi Chrome chốt lời nói. Mặc định hãy xem lời đã nhận rồi chọn Chạy lệnh trực tiếp.
-5. Nói “dừng lại” hoặc bấm **Dừng**. Esc có tác dụng khi con trỏ bàn phím trong bảng. Khi chuyển tab, tiện ích ngắt nghe. Nếu Chrome tự kết thúc phiên hoặc bị mất mạng, bật mic lại. Nếu không hỗ trợ Web Speech, nhập bằng bàn phím.
+4. Chọn **Quyền mic** → Cấp quyền micro → cho phép trong Chrome. Đóng tab cấp quyền, quay về trang đích và mở SkyMan. Chọn **Bật mic**. Bật **Tự động** nếu muốn mở trang, cuộn và tìm ngay khi Chrome chốt lời nói. Mặc định hãy xem lời đã nhận rồi chọn Chạy lệnh trực tiếp.
+5. Nói “dừng lại” hoặc bấm **Dừng**. Esc có tác dụng khi con trỏ bàn phím trong bảng. Khi tự chuyển tab bằng tay, tiện ích ngắt nghe. Khi SkyMan mở trang theo lệnh, bảng bên tiếp tục nghe nếu vẫn mở. Nếu Chrome tự kết thúc phiên hoặc bị mất mạng, bật mic lại. Nếu không hỗ trợ Web Speech, nhập bằng bàn phím.
+
+### Chế độ nghe và tự động hóa
+
+- Sau khi cập nhật, tải lại tiện ích ở chrome://extensions và mở lại bảng bên. Hai tùy chọn nghe liên tục và tự động mặc định tắt khi mở mới.
+- Ngay tại trang cấp quyền micro, bật **Tự động** và **Bật mic**, nói “Mở trình duyệt VnExpress”. SkyMan mở tab mới https://vnexpress.net/ mà không cần quyền đọc nội dung. Có thể nhập lệnh và bấm Chạy lệnh trực tiếp.
+- Các tên được hỗ trợ gồm VnExpress, Google, YouTube, GitHub, Wikipedia, Tuổi Trẻ, Dân trí và Thanh Niên. Không mở địa chỉ tùy ý từ lời nói.
+- Muốn “Mở VnExpress rồi cuộn xuống”, mở **Quyền tự động hóa theo trang** → VnExpress → **Cấp quyền trang** trước khi nói. Chỉ cấp cho trang đã chọn. Quyền tồn tại đến khi thu hồi. Nếu thiếu quyền, chỉ mở trang. Nếu có quyền, chờ tối đa 15 giây và chỉ chạy tiếp trên đúng tên miền sau khi tải xong.
+- Bật **Nghe liên tục** để nối lại khi Chrome tự kết thúc hoặc không nghe thấy tiếng nói. Tối đa 3 lần liên tiếp với thời gian chờ 0,5 / 1 / 2 giây. Dừng, đổi tab bằng tay, đóng bảng hoặc từ chối quyền sẽ ngắt nghe. Không chạy nền sau khi đóng bảng.
+- Câu mới thay chuỗi đang chạy. Không thể hoàn tác bước đã thực hiện. Lệnh nhấp, điền và gửi AI vẫn cần bạn duyệt.
 
 | Lệnh mẫu | Kết quả |
 | --- | --- |
+| Mở trình duyệt VnExpress | Mở báo trong tab mới |
 | Cuộn xuống rồi tìm chữ bản đồ | Chạy lần lượt, tối đa 5 lệnh cuộn và tìm |
 | Về đầu trang / xuống cuối trang / cuộn lên | Di chuyển trên trang chính |
 | Nhấp Liên hệ | Tìm đúng một nhãn Liên hệ, chờ duyệt |

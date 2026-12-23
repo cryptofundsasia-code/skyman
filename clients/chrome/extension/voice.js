@@ -6,8 +6,12 @@ const commands=new Map([
 function parseCommands(text){
  const parts=text.trim().replace(/[.!?]+$/,'').split(/,?\s+(?:rồi|sau đó)\s+/iu);
  if(parts.length>5)return null;
- const steps=parts.map(p=>{
+ const steps=parts.map((p,index)=>{
   const phrase=p.trim().replace(/^(hãy|giúp tôi)\s+/iu,'');
+  if(index===0){
+   const open=parseOpen(phrase);
+   if(open)return open;
+  }
   const type=commands.get(phrase.toLocaleLowerCase('vi'));
   if(type)return {type};
   const find=phrase.match(/^tìm (?:chữ|từ|cụm từ) (.{1,100})$/iu);
@@ -54,24 +58,42 @@ async function runDirect(){
   try{await prepareTarget(command,ticket)}catch{if(ticket===version)message('Hãy bấm biểu tượng SkyMan trên trang web rồi thử lại.')}
   return;
  }
- if(!steps)return message('Lệnh chưa khớp. Thử “cuộn xuống” hoặc chọn Xem trước để hỏi AI.');
+ if(!steps)return message('Thử “mở VnExpress” hoặc “cuộn xuống”. Xem danh sách trang trong Quyền tự động hóa.');
  try{
   const tab=await active();
-  if(!/^https?:/.test(tab.url||''))throw Error();
-  let target={tabId:tab.id};
+  if(ticket!==version)return;
+  let tabId=tab.id;
+  if(steps[0].type==='open'){
+   tabId=await openSite(steps.shift(),ticket,tab.id,steps.length>0);
+   if(tabId==null||ticket!==version)return;
+  }else if(!/^https?:/.test(tab.url||''))throw Error();
+  let target={tabId};
   for(const [index,step] of steps.entries()){
-   if((await active()).id!==tab.id||ticket!==version)return;
+   if((await active()).id!==tabId||ticket!==version)return;
    const [status]=await chrome.scripting.executeScript({target,func:localStep,args:[step]});
    if(ticket!==version)return;
    if(!status?.result)return message('Dừng tại bước '+(index+1)+'. Kiểm tra trang hoặc cụm từ.');
-   target={tabId:tab.id,documentIds:[status.documentId]};
+   target={tabId,documentIds:[status.documentId]};
    message('Đã chạy '+(index+1)+'/'+steps.length+' bước.');
    if(index+1<steps.length)await new Promise(done=>setTimeout(done,600));
   }
  }catch{if(ticket===version)message('Bấm biểu tượng SkyMan trên tab web cần điều khiển rồi thử lại.')}
 }
-let listener;
+let listener,retryTimer,retries=0;
+function scheduleRestart(rec){
+ if(rec!==listener)return;
+ if(!$('continuous').checked||retries>=3){
+  stopVoice();return;
+ }
+ listener=null;
+ $('mic').textContent='Đang nối lại…';
+ retryTimer=setTimeout(()=>{
+  retryTimer=null;
+  if($('continuous').checked)startVoice();else stopVoice();
+ },500*2**retries++);
+}
 function stopVoice(){
+ clearTimeout(retryTimer);retryTimer=null;retries=0;
  const old=listener;listener=null;old?.abort();
  $('mic').textContent='● Bật mic';$('mic').setAttribute('aria-pressed','false');
  $('heard').textContent='Đã tắt micro.';
@@ -80,8 +102,8 @@ function halt(){stopVoice();reset();message('Đã dừng.')}
 $('halt').onclick=halt;
 $('permit').onclick=()=>chrome.tabs.create({url:chrome.runtime.getURL('mic.html')});
 $('run').onclick=runDirect;
-$('mic').onclick=()=>{
- if(listener)return halt();
+$('mic').onclick=()=>listener||retryTimer?halt():startVoice();
+function startVoice(){
  const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
  if(!Speech)return message('Chrome này chưa hỗ trợ nhận dạng. Hãy nhập lệnh.');
  const rec=listener=new Speech();
@@ -94,18 +116,27 @@ $('mic').onclick=()=>{
   }
   $('heard').textContent=(final+' '+pending).trim();
   if(!final.trim())return;
+  retries=0;
   if(/^(dừng|dừng lại|tắt mic|tắt micro)[.!?]?$/iu.test(final.trim()))return halt();
   reset();$('task').value=final.trim().slice(0,1800);
   if(parseTarget(final)||($('auto').checked&&parseCommands(final)))runDirect();
+  else if($('auto').checked)message('Chưa tự chạy. Kiểm tra câu lệnh hoặc chọn Xem trước để hỏi AI.');
+  else message('Đã nhận lệnh. Bấm Chạy lệnh trực tiếp để thực hiện.');
  };
- rec.onerror=e=>{if(rec===listener){stopVoice();message(e.error==='not-allowed'?'Chọn Quyền mic để cấp quyền, sau đó thử lại.':'Không nhận được tiếng nói. Kiểm tra mạng và micro. '+e.error)}};
- rec.onend=()=>{if(rec===listener)stopVoice()};
+ rec.onerror=e=>{if(rec===listener){
+  if(e.error==='no-speech'&&$('continuous').checked)return scheduleRestart(rec);
+  stopVoice();message(e.error==='not-allowed'?'Chọn Quyền mic để cấp quyền, sau đó thử lại.':'Không nhận được tiếng nói. Kiểm tra mạng và micro. '+e.error)}};
+ rec.onend=()=>scheduleRestart(rec);
  try{
   rec.start();$('mic').textContent='● Đang nghe';$('mic').setAttribute('aria-pressed','true');
   $('heard').textContent='Nói tiếng Việt. Nói “dừng lại” để kết thúc.';
  }catch{stopVoice();message('Không mở được micro.')}
 };
-chrome.tabs.onActivated.addListener(stopVoice);
+chrome.tabs.onActivated.addListener(({tabId})=>{
+ const own=expectedTab===tabId;
+ expectedTab=null;
+ if(!own){reset();stopVoice()}
+});
 window.addEventListener('pagehide',halt);
 window.addEventListener('keydown',e=>{if(e.key==='Escape')halt()});
 $('clear').addEventListener('click',stopVoice);
